@@ -1,0 +1,45 @@
+{
+  "identifier": "image_lightbox",
+  "name": "Image with lightbox",
+  "kind": "component",
+  "description": "One image (Plugin: gallery:lightbox) that opens larger when clicked.",
+  "tree": {
+    "version": 1,
+    "tree": {
+      "id": "23d20924-1090-4142-965d-3277c7fc40f5",
+      "component_id": "figure",
+      "values": {
+        "id": "23d20924-1090-4142-965d-3277c7fc40f5"
+      },
+      "style": {},
+      "data_context": {},
+      "children": [
+        {
+          "id": "7e62a59b-61f7-406f-abb3-3553d46dde4d",
+          "component_id": "image",
+          "values": {
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABaCAIAAACwpMoFAAAAoklEQVR42u3RMQ0AAAgEsfcvk4kRCfiAJqfgmurR4WIBYAEWYAEWYAEWYMACLMACLMACLMCABViABViABViABRiwAAuwAAuwAAswYAEWYAEWYAEWYMACLMACLMACLMACDFiABViABViABRiwAAuwAAuwAAswYBcAC7AAC7AAC7AAAxZgARZgARZgAQYswAIswAIswAIswIAFWIAFWIAFWIB/tZ6qZ3jLM9Q7AAAAAElFTkSuQmCC",
+            "alt": "A large photo",
+            "loading": "lazy",
+            "plugin": "gallery:lightbox",
+            "id": "7e62a59b-61f7-406f-abb3-3553d46dde4d"
+          },
+          "style": {},
+          "data_context": {},
+          "children": []
+        },
+        {
+          "id": "cae226b9-08d3-401c-bfe1-dfbc05f18791",
+          "component_id": "figcaption",
+          "values": {
+            "content": "A single image that opens in the lightbox.",
+            "id": "cae226b9-08d3-401c-bfe1-dfbc05f18791"
+          },
+          "style": {},
+          "data_context": {},
+          "children": []
+        }
+      ]
+    }
+  }
+}

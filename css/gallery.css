@@ -1,0 +1,315 @@
+/* Gallery and lightbox for MCMS. The layouts are CSS, so they work without JavaScript
+   (layout= is read from the options; size=, height= and ratio= need the script).
+   Gallery selectors name the hook twice so they outrank the theme's component
+   classes (.stack, .grid), whose styles load after plugins' styles. */
+
+/* --- Grid (the default): at least two columns, even on phones --------------------------------------------------------------- */
+
+[data-mcms-plugin="gallery"][data-mcms-plugin] {
+  --mcms-gallery-gap: var(--space-sm, 0.75rem);
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--mcms-gallery-size, 14rem), calc(50% - var(--mcms-gallery-gap) / 2)), 1fr)
+  );
+  gap: var(--mcms-gallery-gap);
+  align-items: start;
+}
+
+[data-mcms-plugin="gallery"][data-mcms-plugin] > * {
+  min-width: 0;
+  margin: 0;
+}
+
+[data-mcms-plugin="gallery"][data-mcms-plugin] img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm, 0.25rem);
+  object-fit: cover;
+}
+
+[data-mcms-plugin="gallery"]:not(
+    [data-mcms-gallery="masonry"],
+    [data-mcms-gallery="justified"],
+    [data-mcms-plugin-options*="layout=masonry"],
+    [data-mcms-plugin-options*="layout=justified"]
+  )
+  img {
+  aspect-ratio: var(--mcms-gallery-tile-ratio, 1 / 1);
+}
+
+[data-mcms-plugin="gallery"][data-mcms-plugin] figcaption {
+  margin-top: var(--space-xs, 0.375rem);
+  color: var(--color-text-muted, inherit);
+  font-size: var(--font-size-sm, 0.875rem);
+}
+
+/* --- Masonry: columns, images at their own height --------------------------------------- */
+
+[data-mcms-plugin="gallery"]:is(
+  [data-mcms-gallery="masonry"],
+  [data-mcms-plugin-options*="layout=masonry"]
+) {
+  display: block;
+  columns: var(--mcms-gallery-size, 14rem);
+  column-gap: var(--mcms-gallery-gap);
+}
+
+[data-mcms-plugin="gallery"]:is(
+    [data-mcms-gallery="masonry"],
+    [data-mcms-plugin-options*="layout=masonry"]
+  )
+  > * {
+  display: block;
+  margin-bottom: var(--mcms-gallery-gap);
+  break-inside: avoid;
+}
+
+@media (max-width: 40rem) {
+  [data-mcms-plugin="gallery"]:is(
+    [data-mcms-gallery="masonry"],
+    [data-mcms-plugin-options*="layout=masonry"]
+  ) {
+    columns: 2;
+  }
+}
+
+/* --- Justified: rows of equal height that fill the width ---------------------------------- */
+
+[data-mcms-plugin="gallery"]:is(
+  [data-mcms-gallery="justified"],
+  [data-mcms-plugin-options*="layout=justified"]
+) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+[data-mcms-plugin="gallery"]:is(
+    [data-mcms-gallery="justified"],
+    [data-mcms-plugin-options*="layout=justified"]
+  )
+  > * {
+  flex: calc(var(--mcms-gallery-ratio, 1.5) * 1000) 1
+    calc(var(--mcms-gallery-ratio, 1.5) * min(var(--mcms-gallery-height, 220px), 40vw));
+}
+
+[data-mcms-plugin="gallery"]:is(
+    [data-mcms-gallery="justified"],
+    [data-mcms-plugin-options*="layout=justified"]
+  )
+  img {
+  height: min(var(--mcms-gallery-height, 220px), 40vw);
+}
+
+/* Keeps the last row from stretching. */
+[data-mcms-plugin="gallery"]:is(
+    [data-mcms-gallery="justified"],
+    [data-mcms-plugin-options*="layout=justified"]
+  )::after {
+  content: "";
+  flex-grow: 1000000;
+}
+
+/* --- Opening the lightbox ------------------------------------------------------------- */
+
+.mcms-lightbox-opener {
+  cursor: zoom-in;
+}
+
+img.mcms-lightbox-opener:hover,
+.mcms-lightbox-opener:hover img {
+  opacity: 0.88;
+}
+
+img.mcms-lightbox-opener:focus-visible,
+a.mcms-lightbox-opener:focus-visible {
+  outline: 3px solid var(--color-focus, #2563eb);
+  outline-offset: 3px;
+}
+
+/* --- The lightbox ---------------------------------------------------------------------- */
+
+html.mcms-lightbox-open {
+  overflow: hidden;
+}
+
+.mcms-lightbox {
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  overflow: hidden;
+}
+
+.mcms-lightbox::backdrop {
+  background: var(--plugin-gallery-backdrop, rgb(10 10 12 / 92%));
+}
+
+.mcms-lightbox[open] {
+  display: grid;
+  place-items: center;
+  animation: mcms-lightbox-in 150ms ease-out;
+}
+
+.mcms-lightbox.is-instant[open] {
+  animation: none;
+}
+
+@keyframes mcms-lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.mcms-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 3.5rem 4.5rem 1rem;
+  box-sizing: border-box;
+}
+
+.mcms-lightbox__image {
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: opacity 150ms ease;
+}
+
+.mcms-lightbox__image.is-loading {
+  opacity: 0.3;
+}
+
+.mcms-lightbox__caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  justify-content: center;
+  max-width: 60rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-family-body, system-ui, sans-serif);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mcms-lightbox__counter {
+  color: rgb(255 255 255 / 70%);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mcms-lightbox__close,
+.mcms-lightbox__arrow {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  cursor: pointer;
+}
+
+.mcms-lightbox__close:hover,
+.mcms-lightbox__arrow:hover {
+  background: rgb(255 255 255 / 25%);
+}
+
+.mcms-lightbox__close:focus-visible,
+.mcms-lightbox__arrow:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.mcms-lightbox__arrow[hidden] {
+  display: none;
+}
+
+.mcms-lightbox__close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
+/* A cross drawn with two lines. */
+.mcms-lightbox__close::before,
+.mcms-lightbox__close::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 1.1rem;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.mcms-lightbox__close::after {
+  transform: rotate(-45deg);
+}
+
+.mcms-lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mcms-lightbox__arrow--previous {
+  left: 0.75rem;
+}
+
+.mcms-lightbox__arrow--next {
+  right: 0.75rem;
+}
+
+.mcms-lightbox__arrow::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+}
+
+.mcms-lightbox__arrow--previous::before {
+  transform: translateX(20%) rotate(-135deg);
+}
+
+.mcms-lightbox__arrow--next::before {
+  transform: translateX(-20%) rotate(45deg);
+}
+
+/* Phones: arrows at the bottom, the image as wide as the screen. */
+@media (max-width: 40rem) {
+  .mcms-lightbox__figure {
+    padding: 3.5rem 0.5rem 4.5rem;
+  }
+
+  .mcms-lightbox__arrow {
+    top: auto;
+    bottom: 0.75rem;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcms-lightbox[open] {
+    animation: none;
+  }
+
+  .mcms-lightbox__image {
+    transition: none;
+  }
+}

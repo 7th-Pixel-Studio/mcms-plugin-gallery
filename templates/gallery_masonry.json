@@ -1,0 +1,214 @@
+{
+  "identifier": "gallery_masonry",
+  "name": "Gallery (masonry)",
+  "kind": "component",
+  "description": "Eight images in columns, each at its own height, without captions under them (the lightbox shows the alt text).",
+  "tree": {
+    "version": 1,
+    "tree": {
+      "id": "157b9487-eb78-4bdb-8238-b8defb56f3de",
+      "component_id": "stack",
+      "values": {
+        "plugin": "gallery",
+        "plugin_options": "layout=masonry; size=14rem",
+        "id": "157b9487-eb78-4bdb-8238-b8defb56f3de"
+      },
+      "style": {},
+      "data_context": {},
+      "children": [
+        {
+          "id": "f56873a2-3bd3-4296-b966-6a8d1262fe75",
+          "component_id": "figure",
+          "values": {
+            "id": "f56873a2-3bd3-4296-b966-6a8d1262fe75"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "7fe1f1bc-fa47-4e3c-a412-142fccbf0f5d",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACgCAIAAABL8POqAAAA9ElEQVR42u3RQQkAAAgEwetfyiB2EUsIfgY2wU6qR4/FAgAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAAMAFAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAAwAUAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAADoogVd5Iwiz1xjCwAAAABJRU5ErkJggg==",
+                "alt": "The workshop at dawn",
+                "loading": "lazy",
+                "id": "7fe1f1bc-fa47-4e3c-a412-142fccbf0f5d"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "dfc62949-239c-43b4-b024-71ed2fef083b",
+          "component_id": "figure",
+          "values": {
+            "id": "dfc62949-239c-43b4-b024-71ed2fef083b"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "e4528a40-79bd-4a23-83e0-462c44b530fa",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAB4CAIAAAD6wG44AAAAzklEQVR42u3RAQkAAAzDsOm/0Ls43McIVEGT21FxsQCwAAuwAAuwAAswYAEWYAEWYAEWYMACLMACLMACLMACDFiABViABViABRiwAAuwAAuwAAswYAEWYAEWYAEWYAEGLMACLMACLMACDFiABViABViABRiwC4AFWIAFWIAFWIABC7AAC7AAC7AAAxZgARZgARZgARZgwAIswAIswAIswIAFWIAFWIAFWIABC7AAC7AAC7AACzBgARZgARZgARZgwAIswAIswAIswIBdaO4BI3j5nI3+FE8AAAAASUVORK5CYII=",
+                "alt": "Tools on the bench",
+                "loading": "lazy",
+                "id": "e4528a40-79bd-4a23-83e0-462c44b530fa"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "89d70c4e-e421-41c1-8692-1c335551a67f",
+          "component_id": "figure",
+          "values": {
+            "id": "89d70c4e-e421-41c1-8692-1c335551a67f"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "a1d57a7d-d592-4034-96f8-39fd5980a2e8",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAIAAAAErfB6AAABCklEQVR42u3RMQ0AAAgEsfdvCRO4YcUFA2lyCq6paT0uFgAWYAEWYAEWYAEGLMACLMACLMACDFiABViABViABViAAQuwAAuwAAuwAAMWYAEWYAEWYAEGLMACLMACLMACLMCABViABViABViAAQuwAAuwAAuwAAN2AbAAC7AAC7AACzBgARZgARZgARZgwAIswAIswAIswAIMWIAFWIAFWIAFGLAAC7AAC7AACzBgARZgARZgARZgAQYswAIswAIswAIMWIAFWIAFWIAFGLALgAVYgAVYgAVYgAELsAALsAALsAADFmABFmABFmABFmDAAizAAizAAizAgAVYgAVYgAVYgAELsAALsG5bsvjWp+3M6b8AAAAASUVORK5CYII=",
+                "alt": "A finished chair",
+                "loading": "lazy",
+                "id": "a1d57a7d-d592-4034-96f8-39fd5980a2e8"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "764ac2fa-b48f-4f7a-a8c8-96982aaaf628",
+          "component_id": "figure",
+          "values": {
+            "id": "764ac2fa-b48f-4f7a-a8c8-96982aaaf628"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "0be0d155-3202-4e86-887f-307e591947cf",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHQAAACgCAIAAABSV99JAAAA4klEQVR42u3QMQ0AAAgDsPmXNlEEA7x8TaqgmZYnUSBXLnLlykWuXLnIlSsXuXLlIleuXAty5SJXrlzkypWLXLlykStXLnLlyrUgVy5y5cpFrly5yJUrF7ly5SJXrlzkykWuXLnIlSsXuXLlIleuXOTKlYtcuciVKxe5cuUiV65c5MqVi1y5cpErF7ly5SJXrlzkypWLXLlykStXLnLlIleuXOTKlYtcuXKRK1cucuXKRa5c5MqVi1y5cpErVy5y5cpFrly5yJWLXLlykStXLnLlykWuXLnIlSsXuXKRK1culwU/72Pnzeh+sgAAAABJRU5ErkJggg==",
+                "alt": "The team at lunch",
+                "loading": "lazy",
+                "id": "0be0d155-3202-4e86-887f-307e591947cf"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3e0cf22a-759a-41ea-8a11-0245aa703a86",
+          "component_id": "figure",
+          "values": {
+            "id": "3e0cf22a-759a-41ea-8a11-0245aa703a86"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "be8555e5-9bd0-498c-86af-b2b0dcd64d30",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABuCAIAAAAvT4++AAAAwElEQVR42u3RMQ0AAAgEsfcvkA0rBA+MpMkpuKZr9LhYAFiABViABViABRiwAAuwAAuwAAswYAEWYAEWYAEWYAEGLMACLMACLMACDFiABViABViABRiwAAuwAAuwAAuwAAMWYAEWYAEWYAEGLMACLMACLMACDNgFwAIswAIswAIswIAFWIAFWIAFWIABC7AAC7AAC7AACzBgARZgARZgARZgwAIswAIswAIswIAFWIAFWIAFWIAFGLAAC7AAC7BuLdFfE5hHW1KhAAAAAElFTkSuQmCC",
+                "alt": "Oak, ready to cut",
+                "loading": "lazy",
+                "id": "be8555e5-9bd0-498c-86af-b2b0dcd64d30"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "02abaad8-4725-4668-8ccf-5a683a864c3e",
+          "component_id": "figure",
+          "values": {
+            "id": "02abaad8-4725-4668-8ccf-5a683a864c3e"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "da795453-795d-4091-b815-a5309ab41fdd",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAI4AAACgCAIAAABVOcMZAAAA/klEQVR42u3RMQ0AAAgEsfdvDht4YMECK0mTU3DNVOtFsQCVUKESKqFCJVRChUqohAqVUAkVKqESKlRCJVSohEqoUAmVUKESKlQuoBIqVEIlVKiESqhQCZVQoRIqoUIlVEKFSqiECpVQCRUqoRIqVEKFygVUQoVKqIQKlVAJFSqhEipUQiVUqIRKqFAJlVChEiqhQiVUQoVKqFAJlVChEiqhQiVUQoVKqIQKlVAJFSqhEipUQiVUqIRKqFAJlVChEipUQiVUqIRKqFAJlVChEiqhQiVUQoVKqIQKlVAJFSqhEipUQiVUqIQKlVAJFSqhEipUQiVUqIRKqFAJlW4tPudDglyMqo8AAAAASUVORK5CYII=",
+                "alt": "Delivery day",
+                "loading": "lazy",
+                "id": "da795453-795d-4091-b815-a5309ab41fdd"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "546cc811-da2b-442d-9da1-24d5ff0e4f17",
+          "component_id": "figure",
+          "values": {
+            "id": "546cc811-da2b-442d-9da1-24d5ff0e4f17"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "93a600a0-c37b-470f-aa7e-7b5aefc387cd",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACMCAIAAAB0wzU3AAAA7UlEQVR42u3RMQ0AAAgEsffvA4WsDFhgJk1OwTXVo8fFAsACLMACLMACLMCABViABViABViAAQuwAAuwAAuwAAswYAEWYAEWYAEWYMACLMACLMACLMCABViABViABViABRiwAAuwAAuwAAswYAEWYAEWYAEWYMAuABZgARZgARZgAQYswAIswAIswAIMWIAFWIAFWIAFWIABC7AAC7AAC7AAAxZgARZgARZgAQYswAIswAIswAIswIAFWIAFWIAFWIABC7AAC7AAC7AAA3YBsAALsAALsAALMGABFmABFmABFmDAAizAAizAAqxLC6pIozD5rWTMAAAAAElFTkSuQmCC",
+                "alt": "A client's kitchen",
+                "loading": "lazy",
+                "id": "93a600a0-c37b-470f-aa7e-7b5aefc387cd"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "51ade36e-76f0-4fc2-b301-c2ff5146f0c0",
+          "component_id": "figure",
+          "values": {
+            "id": "51ade36e-76f0-4fc2-b301-c2ff5146f0c0"
+          },
+          "style": {},
+          "data_context": {},
+          "children": [
+            {
+              "id": "6f0d0fe4-d005-4e69-9649-4dde6c165c85",
+              "component_id": "image",
+              "values": {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACgCAIAAABL8POqAAAA9ElEQVR42u3RQQkAAAgEwesfxUK2EUsIfgY2wU6mS4/FAgAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAAMAFAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAAwAUAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAADoogU6PruqbH8xlwAAAABJRU5ErkJggg==",
+                "alt": "Sketches for the new range",
+                "loading": "lazy",
+                "id": "6f0d0fe4-d005-4e69-9649-4dde6c165c85"
+              },
+              "style": {},
+              "data_context": {},
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

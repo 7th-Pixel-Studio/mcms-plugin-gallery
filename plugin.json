@@ -1,0 +1,24 @@
+{
+  "identifier": "gallery",
+  "name": "Gallery and lightbox",
+  "version": "1.0.0",
+  "author": "7th Pixel Studio",
+  "description": "Image galleries in grid, masonry or justified rows, opening in a lightbox with captions, next and previous. Any single image can open in the lightbox too.",
+  "requires_mcms": ">=0.3.0",
+  "templates": ["gallery_grid.json", "gallery_masonry.json", "gallery_justified.json", "image_lightbox.json"],
+  "js": ["gallery.js"],
+  "css": ["gallery.css"],
+  "editor_js": [],
+  "editor_css": [],
+  "dependencies": [],
+  "settings": {
+    "captions": {"type": "boolean", "label": "Captions in the lightbox", "help_text": "The figure's caption, or the image's alt text.", "default": true},
+    "counter_label": {"type": "text", "label": "Counter", "help_text": "{n} and {total} are replaced: 3 of 12.", "default": "{n} of {total}", "required": true, "max_length": 40},
+    "close_label": {"type": "text", "label": "Close button", "default": "Close", "required": true, "max_length": 40},
+    "previous_label": {"type": "text", "label": "Previous button", "default": "Previous image", "required": true, "max_length": 60},
+    "next_label": {"type": "text", "label": "Next button", "default": "Next image", "required": true, "max_length": 60},
+    "open_label": {"type": "text", "label": "Open image", "help_text": "Read by screen readers before an image's alt text.", "default": "Open image", "required": true, "max_length": 60},
+    "dialog_label": {"type": "text", "label": "Lightbox name", "default": "Image viewer", "required": true, "max_length": 60},
+    "backdrop": {"type": "color", "label": "Lightbox background", "help_text": "Empty: near black."}
+  }
+}
